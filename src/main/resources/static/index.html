@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="utf-8">
+    <title>TaskFlow</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Air Datepicker CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/air-datepicker@3.5.3/air-datepicker.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <!-- <img src="path/to/your/icon.png" alt="サイトロゴ" class="icon"> -->
+        <h1>TaskFlow</h1>
+    </header>
+    <!-- ハンバーガーメニュー -->
+    <button id="openSidebarBtn" class="menu-button">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </button>
+    
+    <!-- サイドバー -->
+    <div class="sidebar">
+        <ul>
+            <li><a href="#">ホーム</a></li>
+            <li><a href="#">タスク管理</a></li>
+            <li><a href="#">設定</a></li>
+            <li><a href="#">ログアウト</a></li>
+        </ul>
+    </div>
+    <div class="rootNode" id="root">
+        <div class="titleNode childNode">
+            <div class="arrowdiv">
+                <span class="line"></span>
+                <span class="left arrow"></span>
+                <span class="right arrow"></span>
+            </div>
+            <div class="details">
+                <div class="title">Class1<span class="tooltip">Class1</span></div>
+            </div>
+            <div class="titleNode childNode">
+                <div class="arrowdiv">
+                    <span class="line"></span>
+                    <span class="left arrow"></span>
+                    <span class="right arrow"></span>
+                </div>
+                <div class="details">
+                    <div class="title">Node1<span class="tooltip">Node1</span></div>
+                </div>
+                <div class="taskNode childNode finished">
+                    <div class="arrowdiv">
+                        <span class="line"></span>
+                        <span class="left arrow"></span>
+                        <span class="right arrow"></span>
+                    </div>
+                    <div class="details">
+                        <div class="title">Task1<span class="tooltip">Task1</span></div>
+                    </div>
+                </div>
+                <div class="taskNode childNode">
+                    <div class="arrowdiv">
+                        <span class="line"></span>
+                        <span class="left arrow"></span>
+                        <span class="right arrow"></span>
+                    </div>
+                    <div class="details">
+                        <div class="title">Task2<span class="tooltip">Task2</span></div>
+                    </div>
+                </div>
+                <div class="taskNode childNode planning">
+                    <div class="arrowdiv">
+                        <span class="line"></span>
+                        <span class="left arrow"></span>
+                        <span class="right arrow"></span>
+                    </div>
+                    <div class="details">
+                        <div class="title">Task3<span class="tooltip">Task3</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- 編集ダイアログ -->
+    <div id="editDialog" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>内容を編集</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <label for="editTitle">タイトル:</label>
+                <input type="text" id="editTitle" placeholder="タイトルを入力してください">
+                
+                <label for="editExplanation">説明:</label>
+                <textarea id="editExplanation" placeholder="説明を入力してください" rows="3"></textarea>
+                
+                <label for="editStartDate">開始日時:</label>
+                <input type="text" id="editStartDate" placeholder="開始日時を選択" autocomplete="off">
+                
+                <label for="editEndDate">終了日時:</label>
+                <input type="text" id="editEndDate" placeholder="終了日時を選択" autocomplete="off">
+                
+                <label for="editDatetype">日付タイプ:</label>
+                <select id="editDatetype">
+                    <option value="deadline">締切日</option>
+                    <option value="scheduled">予定日時</option>
+                    <option value="asap">できるだけ早く</option>
+                </select>
+                
+                <div style="margin-top: 12px;">
+                    <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                        <input type="checkbox" id="editFinished" style="width: auto; margin: 0; margin-right: 8px;">
+                        <label for="editFinished" style="margin: 0; display: inline;">完了</label>
+                    </div>
+                    <div style="display: flex; align-items: center;">
+                        <input type="checkbox" id="editPlanning" style="width: auto; margin: 0; margin-right: 8px;">
+                        <label for="editPlanning" style="margin: 0; display: inline;">計画中</label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelBtn">キャンセル</button>
+                <button id="addChildBtn" style="background-color: #2196F3; color: white;">追加</button>
+                <button id="deleteBtn" style="background-color: #f44336; color: white; margin-left: 8px;">削除</button>
+                <button id="saveBtn">保存</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 子ノード追加ダイアログ -->
+    <div id="addChildDialog" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>子ノードを追加</h2>
+                <span class="close" data-target="addChildDialog">&times;</span>
+            </div>
+            <div class="modal-body">
+                <label for="addChildParent">親ノード:</label>
+                <select name="parents" id="addChildParent">
+                </select>
+
+                <label for="addChildTitle">タイトル:</label>
+                <input type="text" id="addChildTitle" placeholder="新しいノードのタイトルを入力してください">
+                
+                <label for="addChildExplanation">説明:</label>
+                <textarea id="addChildExplanation" placeholder="説明を入力してください" rows="3"></textarea>
+                
+                <label for="addChildStartDate">開始日時:</label>
+                <input type="text" id="addChildStartDate" placeholder="開始日時を選択" autocomplete="off">
+                
+                <label for="addChildEndDate">終了日時:</label>
+                <input type="text" id="addChildEndDate" placeholder="終了日時を選択" autocomplete="off">
+                
+                <label for="addChildDatetype">日付タイプ:</label>
+                <select id="addChildDatetype">
+                    <option value="deadline">締切日</option>
+                    <option value="scheduled">予定日時</option>
+                    <option value="asap">できるだけ早く</option>
+                </select>
+                
+                <div style="margin-top: 12px;">
+                    <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                        <input type="checkbox" id="addChildFinished" style="width: auto; margin: 0; margin-right: 8px;">
+                        <label for="addChildFinished" style="margin: 0; display: inline;">完了</label>
+                    </div>
+                    <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                        <input type="checkbox" id="addChildPlanning" style="width: auto; margin: 0; margin-right: 8px;">
+                        <label for="addChildPlanning" style="margin: 0; display: inline;">計画中</label>
+                    </div>
+                    <div style="display: flex; align-items: center;">
+                        <input type="checkbox" id="addChildIsTaskNode" style="width: auto; margin: 0; margin-right: 8px;">
+                        <label for="addChildIsTaskNode" style="margin: 0; display: inline;">子ノードを持たない(TaskNode)</label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelAddChildBtn">キャンセル</button>
+                <button id="confirmAddChildBtn" style="background-color: #2196F3; color: white;">追加</button>
+            </div>
+        </div>
+    </div>
+    <!-- Air Datepicker JS -->
+    <script src="https://cdn.jsdelivr.net/npm/air-datepicker@3.5.3/air-datepicker.js"></script>
+    <script src="script.js"></script>
+</body>

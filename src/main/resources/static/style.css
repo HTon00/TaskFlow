@@ -1,0 +1,489 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap');
+body {
+    font-family: 'Noto Sans JP', sans-serif;
+}
+
+.header {
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    background-color: #3498db; /* ヘッダーバックグラウンド色 */
+    color: white;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2em;
+    text-align: center;
+    font-family: "Charm";
+    font-weight: 700;
+    font-style: normal;
+}
+
+.rootNode{
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.childNode {
+    display: flex;
+    flex-direction: column;
+    width: 95%;
+    margin-left: 1em;
+    padding-top: 1em;
+    position: relative;
+}
+
+.titleNode{
+    background-color: #ffffff;
+}
+
+.taskNode {
+    width: 95%;
+}
+
+.details{
+    padding-left: 1.5em;
+    display: inline-block;
+}
+
+.title{
+    display: inline-block;
+}
+
+.arrowdiv {
+    width: 1em;
+    height: 100%;
+    display: inline-block;
+}
+
+.arrowdiv span {
+    position: absolute;
+}
+
+.arrowdiv .line{
+    width: 1em;
+    height: 100%;
+    background-color: #ffd0d0;
+    transform: translateY(0.75em);
+}
+
+.arrow {
+    color: red;
+    line-height: 1;
+    width: 0.5em;
+    height: 1em;
+    border: 0.5em solid currentColor;
+    border-left: 0;
+    border-bottom: 0;
+    border-right: 0;
+    box-sizing: border-box;
+}
+
+.arrowdiv .left{
+    transform: skewY(45deg) translateY(50%);
+}
+.arrowdiv .right{
+    transform: translateX(100%) skewY(135deg) translateY(50%);
+}
+
+.finished .line{
+    background-color: lightgray;
+}
+
+.planning .line{
+    background-color: lightblue;
+}
+
+.finished .arrow{
+    color: black;
+}
+
+.planning .arrow{
+    color: blue;
+}
+
+/* ツールチップスタイル */
+.title {
+    position: relative;
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+.tooltip {
+    visibility: hidden;
+    width: 250px;
+    background-color: #333;
+    color: #fff;
+    text-align: left;
+    border-radius: 6px;
+    padding: 10px;
+    position: fixed;
+    z-index: 10000;
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 0.9em;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    word-break: break-word;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    pointer-events: none;
+    top: 0;
+    left: 0;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.tooltip::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    margin-top: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent #333 transparent transparent;
+}
+
+.title:hover .tooltip {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* モーダルダイアログスタイル */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 400px;
+}
+
+.modal-header {
+    padding: 20px;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.5em;
+}
+
+.close {
+    font-size: 28px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+    line-height: 20px;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-body label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    margin-top: 12px;
+}
+
+.modal-body label:first-of-type {
+    margin-top: 0;
+}
+
+.modal-body input,
+.modal-body textarea,
+.modal-body select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+.modal-body input[type="checkbox"] {
+    width: auto;
+    padding: 0;
+    margin: 0;
+}
+
+.modal-body textarea {
+    resize: vertical;
+    font-family: inherit;
+}
+
+.modal-body input:focus,
+.modal-body textarea:focus,
+.modal-body select:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+}
+
+.modal-footer {
+    padding: 20px;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.modal-footer button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+#cancelBtn {
+    background-color: #f44336;
+    color: white;
+}
+
+#cancelBtn:hover {
+    background-color: #da190b;
+}
+
+#saveBtn {
+    background-color: #4CAF50;
+    color: white;
+}
+
+#saveBtn:hover {
+    background-color: #45a049;
+}
+
+#deleteBtn {
+    background-color: #f44336;
+    color: white;
+}
+
+#deleteBtn:hover {
+    background-color: #da190b;
+}
+
+/* Air Datepickerのz-indexをモーダルより高く設定 */
+.air-datepicker {
+    z-index: 11 !important;
+}
+
+.air-datepicker-overlay {
+    z-index: 11 !important;
+}
+
+/* ノード内の日付・ステータス情報 */
+.node-meta {
+    font-size: 0.75em;
+    color: #666;
+    margin-top: 4px;
+    font-weight: normal;
+    display: block;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+/* ホバーハイライト効果 */
+.childNode {
+    transition: background-color 0.2s, box-shadow 0.2s;
+    border-radius: 4px;
+}
+
+.titleNode:hover,
+.taskNode:hover {
+    background-color: #f5f5f5;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.titleNode:hover .node-meta,
+.taskNode:hover .node-meta {
+    color: #333;
+    font-weight: 500;
+}
+
+/* 状態別のホバー効果 */
+.finished:hover {
+    background-color: #f0f0f0;
+}
+
+.planning:hover {
+    background-color: #e3f2fd;
+}
+
+@keyframes leftToHide {
+    from {
+        transform: rotate(0deg) skewY(45deg) translateY(50%);
+    }
+    to {
+        transform: rotate(-90deg) skewY(45deg) translateY(50%);
+    }
+}
+
+@keyframes rightToHide {
+    from {
+        transform: rotate(0deg) translateX(100%) skewY(135deg) translateY(50%);
+    }
+    to {
+        transform: rotate(-90deg) translateX(100%) skewY(135deg) translateY(50%);
+    }
+}
+
+@keyframes leftToShow {
+    from {
+        transform: rotate(-90deg) skewY(45deg) translateY(50%);
+    }
+    to {
+        transform: rotate(0deg) skewY(45deg) translateY(50%);
+    }
+}
+
+@keyframes rightToShow {
+    from {
+        transform: rotate(-90deg) translateX(100%) skewY(135deg) translateY(50%);
+    }
+    to {
+        transform: rotate(0deg) translateX(100%) skewY(135deg) translateY(50%);
+    }
+}
+
+.childNode.inactive > .arrowdiv >  .left{
+    /* animation: leftToHide 0.1s linear; */
+    transform: rotate(-90deg) skewY(45deg) translateY(50%);
+}
+
+.childNode.inactive > .arrowdiv >  .right {
+    /* animation: rightToHide 0.1s linear; */
+    transform: rotate(-90deg) translateX(100%) skewY(135deg) translateY(50%);
+}
+
+.childNode.inactive > .arrowdiv >  .line {
+    width: 1em;
+    height: 100%;
+    background-color: #ffd0d0;
+    transform: skewY(30deg);
+}
+
+.childNode.active > .arrowdiv >  .left{
+    /* animation: leftToShow 0.1s linear; */
+    transform: rotate(0deg) skewY(45deg) translateY(50%);
+}
+
+.childNode.active > .arrowdiv >  .right {
+    /* animation: rightToShow 0.1s linear; */
+    transform: rotate(0deg) translateX(100%) skewY(135deg) translateY(50%);
+}
+
+.childNode.active > .arrowdiv > .line {
+    width: 1em;
+    height: 100%;
+    background-color: #ffd0d0;
+    transform: translateY(0.75em);
+    animation: 0.2s ease-out;
+}
+
+.folding {
+    width: 1em;
+    height: 1em;
+    border: 0 0 0 0;
+    display: inline-block;
+    background-color: transparent;
+    position: absolute;
+    z-index: 5;
+}
+
+/* ハンバーガーメニューのスタイル */
+.menu-button {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    background-color: #333;
+    color: white;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    z-index: 1001; /* サイドバーより前面に表示する */
+}
+
+.menu-button .bar {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 4px 0;
+    display: block;
+    transition: all 0.3s ease; /* アニメーション効果の追加 */
+}
+
+/* サイドバースタイル */
+.sidebar {
+    height: 100%;
+    width: 250px;
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    left: -250px; /* 初期状態ではサイドバーを画面外に移動させる */
+    background-color: #111;
+    overflow-x: hidden;
+    padding-top: 60px;
+    transition: all 0.3s ease;
+}
+
+.sidebar a {
+    padding: 10px 15px;
+    text-decoration: none;
+    font-size: 25px;
+    color: #818181;
+    display: block;
+}
+
+.sidebar a:hover {
+    color: #f1f1f1;
+}   
+
+.menu-button.close .bar:nth-child(1) {
+    transform: rotate(-45deg) translateY(173%) translateX(-20%) scaleX(130%);
+    top: 8px;
+}
+
+.menu-button.close .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-button.close .bar:nth-child(3) {
+    transform: rotate(45deg) translateY(-173%) translateX(-20%) scaleX(130%);
+    top: -8px;
+}
